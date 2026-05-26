@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luminary — Feature Showcase Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/feature-page.css">
+</head>
+<body>
+  <!-- Navigation (reused) -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">Luminary</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#security">Security</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost">Sign in</a>
+        <a href="#" class="btn-primary">Start free trial</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Feature Hero -->
+  <section class="feature-hero">
+    <div class="container">
+      <span class="section-tag">Feature Deep Dive</span>
+      <h1 class="feature-hero-title">
+        Real-time analytics<br>that <em>actually</em> matter
+      </h1>
+      <p class="feature-hero-sub">Stop guessing. Start measuring. Luminary's analytics engine processes millions of events per second with sub-100ms query latency.</p>
+      <div class="feature-hero-actions">
+        <a href="#" class="btn-primary btn-lg">Enable analytics</a>
+        <a href="#" class="btn-ghost btn-lg">Watch demo ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Bar -->
+  <section class="metrics-bar" id="analytics">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric">
+          <span class="metric-value">99.97%</span>
+          <span class="metric-label">Query uptime</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric">
+          <span class="metric-value">&lt;100ms</span>
+          <span class="metric-label">P95 query latency</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric">
+          <span class="metric-value">50M+</span>
+          <span class="metric-label">Events processed daily</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric">
+          <span class="metric-value">12</span>
+          <span class="metric-label">Data centers globally</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Showcase -->
+  <section class="feature-showcase">
+    <div class="container">
+      <div class="showcase-row">
+        <div class="showcase-text">
+          <span class="section-tag">Custom Dashboards</span>
+          <h2>Build the view<br>you actually need</h2>
+          <p>Drag-and-drop dashboard builder with 30+ widget types. From simple line charts to complex funnel visualizations — no SQL required.</p>
+          <ul class="check-list">
+            <li>30+ visualization types</li>
+            <li>Real-time data streaming</li>
+            <li>Saved filters & segments</li>
+            <li>Exportable reports (CSV, PDF)</li>
+          </ul>
+        </div>
+        <div class="showcase-visual">
+          <div class="showcase-card">
+            <div class="sc-header">
+              <span class="sc-title">Revenue Dashboard</span>
+              <span class="sc-badge">Live</span>
+            </div>
+            <div class="sc-chart">
+              <svg viewBox="0 0 400 120" fill="none" class="line-chart">
+                <defs>
+                  <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="oklch(0.55 0.22 280)" stop-opacity="0.2"/>
+                    <stop offset="100%" stop-color="oklch(0.55 0.22 280)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 100 Q50 80 100 60 T200 50 T300 30 T400 20" fill="url(#grad)" stroke="none"/>
+                <path d="M0 100 Q50 80 100 60 T200 50 T300 30 T400 20" stroke="oklch(0.55 0.22 280)" stroke-width="2" fill="none"/>
+                <circle cx="400" cy="20" r="4" fill="oklch(0.55 0.22 280)"/>
+              </svg>
+            </div>
+            <div class="sc-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:oklch(0.55 0.22 280)"></span> Revenue</span>
+              <span class="legend-item"><span class="legend-dot" style="background:oklch(0.7 0.12 280)"></span> Target</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-row reverse">
+        <div class="showcase-text">
+          <span class="section-tag">Funnel Analysis</span>
+          <h2>Find where your<br>users drop off</h2>
+          <p>Visualize every step of your user journey. Identify bottlenecks, optimize conversion paths, and measure the impact of every change.</p>
+          <ul class="check-list">
+            <li>Multi-step funnel builder</li>
+            <li>Cohort comparison</li>
+            <li>Automatic anomaly detection</li>
+            <li>Conversion rate benchmarks</li>
+          </ul>
+        </div>
+        <div class="showcase-visual">
+          <div class="showcase-card">
+            <div class="sc-header">
+              <span class="sc-title">Signup Funnel</span>
+              <span class="sc-badge">Last 7 days</span>
+            </div>
+            <div class="funnel">
+              <div class="funnel-step">
+                <div class="funnel-bar" style="width:100%;--hue:280">
+                  <span>Page Visit</span><span>45,200</span>
+                </div>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-bar" style="width:72%;--hue:280">
+                  <span>Sign Up Start</span><span>32,544</span>
+                </div>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-bar" style="width:48%;--hue:280">
+                  <span>Email Verified</span><span>21,696</span>
+                </div>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-bar" style="width:30%;--hue:280">
+                  <span>First Project</span><span>13,560</span>
+                </div>
+              </div>
+              <div class="funnel-step">
+                <div class="funnel-bar" style="width:18%;--hue:280">
+                  <span>Subscription</span><span>8,136</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations -->
+  <section class="integrations" id="integrations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Integrations</span>
+        <h2 class="section-title">Connects to your<br>entire stack</h2>
+        <p class="section-sub">100+ integrations and growing. If you use it, we probably support it.</p>
+      </div>
+      <div class="integrations-grid">
+        <div class="int-card"><span class="int-icon">⌘</span><span>GitHub</span></div>
+        <div class="int-card"><span class="int-icon">◆</span><span>Slack</span></div>
+        <div class="int-card"><span class="int-icon">◈</span><span>Linear</span></div>
+        <div class="int-card"><span class="int-icon">◇</span><span>Jira</span></div>
+        <div class="int-card"><span class="int-icon">◎</span><span>Notion</span></div>
+        <div class="int-card"><span class="int-icon">⬡</span><span>Figma</span></div>
+        <div class="int-card"><span class="int-icon">△</span><span>Stripe</span></div>
+        <div class="int-card"><span class="int-icon">○</span><span>Sentry</span></div>
+        <div class="int-card"><span class="int-icon">□</span><span>Datadog</span></div>
+        <div class="int-card"><span class="int-icon">☆</span><span>PagerDuty</span></div>
+        <div class="int-card"><span class="int-icon">◇</span><span>AWS</span></div>
+        <div class="int-card"><span class="int-icon">⬢</span><span>GCP</span></div>
+        <div class="int-card"><span class="int-icon">▽</span><span>Azure</span></div>
+        <div class="int-card"><span class="int-icon">⊕</span><span>Webhooks</span></div>
+        <div class="int-card"><span class="int-icon">⟐</span><span>REST API</span></div>
+        <div class="int-card more"><span>+85 more</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="security-section" id="security">
+    <div class="container">
+      <div class="security-grid">
+        <div class="security-content">
+          <span class="section-tag">Security</span>
+          <h2 class="section-title">Enterprise-grade<br>security by default</h2>
+          <p class="section-sub">We take security seriously so you don't have to worry about it. Every plan includes encryption, audit logs, and compliance features.</p>
+          <div class="security-badges">
+            <div class="sec-badge">
+              <span class="sec-icon">🔒</span>
+              <div>
+                <strong>SOC 2 Type II</strong>
+                <span>Audited annually</span>
+              </div>
+            </div>
+            <div class="sec-badge">
+              <span class="sec-icon">🛡</span>
+              <div>
+                <strong>GDPR Compliant</strong>
+                <span>EU data processing</span>
+              </div>
+            </div>
+            <div class="sec-badge">
+              <span class="sec-icon">🔐</span>
+              <div>
+                <strong>Encryption</strong>
+                <span>AES-256 at rest, TLS 1.3</span>
+              </div>
+            </div>
+            <div class="sec-badge">
+              <span class="sec-icon">✓</span>
+              <div>
+                <strong>RBAC</strong>
+                <span>Role-based access control</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="security-visual">
+          <div class="code-block">
+            <div class="code-header">
+              <span>security.config.ts</span>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre class="code-body"><code><span class="code-key">export const</span> <span class="code-fn">securityConfig</span> = {
+  <span class="code-prop">encryption</span>: {
+    <span class="code-prop">atRest</span>: <span class="code-str">'AES-256-GCM'</span>,
+    <span class="code-prop">inTransit</span>: <span class="code-str">'TLS 1.3'</span>,
+  },
+  <span class="code-prop">authentication</span>: {
+    <span class="code-prop">sso</span>: <span class="code-key">true</span>,
+    <span class="code-prop">mfa</span>: <span class="code-key">true</span>,
+    <span class="code-prop">saml</span>: <span class="code-key">true</span>,
+  },
+  <span class="code-prop">auditLogs</span>: {
+    <span class="code-prop">retention</span>: <span class="code-str">'90d'</span>,
+    <span class="code-prop">export</span>: <span class="code-str">'SIEM'</span>,
+  },
+  <span class="code-prop">compliance</span>: [<span class="code-str">'SOC2'</span>, <span class="code-str">'GDPR'</span>],
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-bg" aria-hidden="true"></div>
+        <h2 class="cta-title">Start analyzing<br>in minutes</h2>
+        <p class="cta-sub">Free for your first 10k events. No credit card required.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn-primary btn-lg">
+            Get started free
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (reused) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Luminary. All rights reserved.</span>
+        <span>Made with precision for teams who care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

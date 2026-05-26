@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How we achieved sub-100ms query latency — Luminary Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/blog.css">
+  <link rel="stylesheet" href="../assets/css/blog-post.css">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">Luminary</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="feature-page.html">Features</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="index.html#pricing">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="btn-primary">Start free trial</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <article class="blog-post">
+    <div class="container">
+      <header class="post-header">
+        <a href="blog.html" class="back-link">← Back to blog</a>
+        <div class="post-meta-lg">
+          <span class="post-tag">Engineering</span>
+          <time>May 20, 2026</time>
+          <span>18 min read</span>
+        </div>
+        <h1>How we achieved sub-100ms query latency across 50M daily events</h1>
+        <p class="post-intro">A deep dive into the architecture decisions behind Luminary's analytics engine — from clickhouse clusters to custom query planners.</p>
+        <div class="post-author-row">
+          <div class="author-avatar" style="background: oklch(0.65 0.15 280);">JM</div>
+          <div>
+            <strong>Jamie Mitchell</strong>
+            <span>Co-founder & CTO at Luminary</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-hero-img">
+        <div class="placeholder-img" style="background: linear-gradient(135deg, oklch(0.65 0.15 280), oklch(0.55 0.18 340));">
+          <span>Hero Image</span>
+        </div>
+      </div>
+
+      <div class="post-content">
+        <p>When we started building Luminary's analytics engine, we had one hard constraint: every dashboard query needed to return in under 100 milliseconds. Not on average — <strong>at the 95th percentile</strong>. With 50 million events flowing in daily, this was no small feat.</p>
+
+        <p>Most analytics platforms treat speed as a nice-to-have. We treated it as a core feature. Here's how we made it happen.</p>
+
+        <h2>The problem with traditional analytics stacks</h2>
+
+        <p>Most SaaS analytics products are built on a variation of the same stack: an event ingestion pipeline (Kafka/Kinesis), a columnar data warehouse (Snowflake/BigQuery), and a caching layer (Redis/Memcached). This works fine for batch analytics, but it falls apart when you need real-time responsiveness.</p>
+
+        <p>The fundamental issue is <strong>latency multiplication</strong>. Each hop adds 20-50ms. Ingestion → storage → query → cache → API → client. By the time data reaches the user's screen, you've already blown past your latency budget.</p>
+
+        <h2>Our approach: collapse the pipeline</h2>
+
+        <p>Instead of chaining discrete systems together, we built a unified query engine that handles ingestion, storage, and serving in a single process. The key insight was that most analytics queries touch a relatively small subset of your total data — typically the last 7-30 days.</p>
+
+        <blockquote>
+          <p>"The fastest query is the one you never have to make. The second fastest is the one that only touches hot data."</p>
+        </blockquote>
+
+        <p>We partition data into three tiers:</p>
+
+        <ul>
+          <li><strong>Hot</strong> (last 7 days): In-memory Arrow buffers, sub-10ms queries</li>
+          <li><strong>Warm</strong> (7-90 days): Memory-mapped Parquet files, 10-50ms queries</li>
+          <li><strong>Cold</strong> (90+ days): Compressed archival storage, async queries</li>
+        </ul>
+
+        <h2>The query planner</h2>
+
+        <p>Building a custom query planner sounds daunting, but we kept it simple. Our planner does three things:</p>
+
+        <ol>
+          <li><strong>Parse</strong> the incoming query into an AST (abstract syntax tree)</li>
+          <li><strong>Optimize</strong> by pushing predicates down to the storage layer and eliminating unnecessary columns</li>
+          <li><strong>Execute</strong> in parallel across data partitions using a fork-join model</li>
+        </ol>
+
+        <p>The entire planner is roughly 3,000 lines of Rust. It's not feature-complete compared to something like Apache Calcite, but it's optimized for the 20 query patterns that cover 95% of our dashboard use cases.</p>
+
+        <h2>Results</h2>
+
+        <p>After six months of optimization, here's where we landed:</p>
+
+        <div class="stat-grid">
+          <div class="stat-item">
+            <span class="stat-val">47ms</span>
+            <span class="stat-lbl">Median query time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">89ms</span>
+            <span class="stat-lbl">P95 query time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">99.97%</span>
+            <span class="stat-lbl">Query success rate</span>
+          </div>
+        </div>
+
+        <h2>What we'd do differently</h2>
+
+        <p>If we were starting from scratch today, we'd make two changes. First, we'd adopt Apache DataFusion earlier — it's matured significantly since we began and would have saved us months of planner development. Second, we'd invest in query result caching from day one instead of adding it as an afterthought.</p>
+
+        <p>Speed isn't just a technical metric — it fundamentally changes how people interact with data. When every query returns instantly, people ask more questions. They explore more. They find insights they'd never have discovered if they had to wait 5 seconds between each exploration.</p>
+
+        <hr>
+
+        <p><em>If you're interested in working on these kinds of problems, we're hiring. Check out our <a href="#">careers page</a>.</em></p>
+      </div>
+
+      <div class="post-footer">
+        <div class="post-tags-row">
+          <span class="tag">Engineering</span>
+          <span class="tag">Analytics</span>
+          <span class="tag">Performance</span>
+          <span class="tag">Rust</span>
+        </div>
+        <div class="post-share">
+          <span>Share this article</span>
+          <a href="#" class="btn-outline btn-sm">Twitter</a>
+          <a href="#" class="btn-outline btn-sm">LinkedIn</a>
+          <a href="#" class="btn-outline btn-sm">Copy link</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Luminary. All rights reserved.</span>
+        <span>Made with precision for teams who care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

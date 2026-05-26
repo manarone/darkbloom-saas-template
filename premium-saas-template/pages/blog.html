@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luminary — Blog Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/blog.css">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">Luminary</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="feature-page.html">Features</a>
+        <a href="#" class="active">Blog</a>
+        <a href="index.html#pricing">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="btn-primary">Start free trial</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Blog Header -->
+  <section class="blog-header">
+    <div class="container">
+      <h1 class="blog-title">Blog</h1>
+      <p class="blog-sub">Engineering insights, product updates, and lessons from building Luminary.</p>
+    </div>
+  </section>
+
+  <!-- Featured Post -->
+  <section class="blog-featured">
+    <div class="container">
+      <a href="blog-post.html" class="featured-post">
+        <div class="featured-image">
+          <div class="placeholder-img" style="background: linear-gradient(135deg, oklch(0.65 0.15 280), oklch(0.55 0.18 340));">
+            <span>Featured</span>
+          </div>
+        </div>
+        <div class="featured-content">
+          <div class="post-meta">
+            <span class="post-tag">Engineering</span>
+            <time>May 20, 2026</time>
+          </div>
+          <h2>How we achieved sub-100ms query latency across 50M daily events</h2>
+          <p>A deep dive into the architecture decisions behind Luminary's analytics engine — from clickhouse clusters to custom query planners.</p>
+          <span class="read-more">Read article →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Post Grid -->
+  <section class="blog-grid-section">
+    <div class="container">
+      <div class="blog-grid">
+        <a href="#" class="post-card">
+          <div class="post-thumb" style="background: linear-gradient(135deg, oklch(0.7 0.12 60), oklch(0.6 0.15 30));">
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">Product</span>
+              <time>May 15, 2026</time>
+            </div>
+            <h3>Introducing Feature Flags v2: gradual rollouts made simple</h3>
+            <p>The next generation of feature flag management with percentage-based rollouts, targeting rules, and instant kill switches.</p>
+          </div>
+        </a>
+        <a href="#" class="post-card">
+          <div class="post-thumb" style="background: linear-gradient(135deg, oklch(0.65 0.12 180), oklch(0.55 0.15 220));">
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">Guide</span>
+              <time>May 10, 2026</time>
+            </div>
+            <h3>From zero to production: deploying your first app in 5 minutes</h3>
+            <p>A step-by-step walkthrough of deploying a Next.js application with Luminary's instant deploy pipeline.</p>
+          </div>
+        </a>
+        <a href="#" class="post-card">
+          <div class="post-thumb" style="background: linear-gradient(135deg, oklch(0.7 0.12 340), oklch(0.6 0.15 280));">
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">Engineering</span>
+              <time>May 5, 2026</time>
+            </div>
+            <h3>Why we chose Rust for our edge runtime (and what we learned)</h3>
+            <p>Our journey building a custom edge runtime in Rust, the performance gains we saw, and the tradeoffs we accepted.</p>
+          </div>
+        </a>
+        <a href="#" class="post-card">
+          <div class="post-thumb" style="background: linear-gradient(135deg, oklch(0.65 0.12 145), oklch(0.55 0.15 180));">
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">Company</span>
+              <time>Apr 28, 2026</time>
+            </div>
+            <h3>Announcing our $12M Series A to rebuild the developer platform</h3>
+            <p>We're excited to share that Luminary has raised a Series A round to expand our platform and grow our team.</p>
+          </div>
+        </a>
+        <a href="#" class="post-card">
+          <div class="post-thumb" style="background: linear-gradient(135deg, oklch(0.7 0.1 25), oklch(0.6 0.12 60));">
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">Guide</span>
+              <time>Apr 20, 2026</time>
+            </div>
+            <h3>The complete guide to SaaS analytics metrics that matter</h3>
+            <p>MRR, churn, LTV, activation rate — which metrics actually move the needle and how to track them effectively.</p>
+          </div>
+        </a>
+        <a href="#" class="post-card">
+          <div class="post-thumb" style="background: linear-gradient(135deg, oklch(0.6 0.12 280), oklch(0.5 0.15 320));">
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-tag">Engineering</span>
+              <time>Apr 12, 2026</time>
+            </div>
+            <h3>Building a real-time collaboration engine: our CRDT approach</h3>
+            <p>How we implemented conflict-free replicated data types for seamless multiplayer editing across teams.</p>
+          </div>
+        </a>
+      </div>
+      <div class="blog-pagination">
+        <a href="#" class="btn-outline">← Newer posts</a>
+        <span class="page-info">Page 1 of 4</span>
+        <a href="#" class="btn-outline">Older posts →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-inner">
+        <h2>Stay in the loop</h2>
+        <p>Weekly engineering insights and product updates. No spam, ever.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="you@company.com" required>
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Luminary. All rights reserved.</span>
+        <span>Made with precision for teams who care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
